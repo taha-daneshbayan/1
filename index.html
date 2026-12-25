@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Danesh | جستجوگر</title>
+<style>
+  /* ===== ۶ فونت از GitHub Pages خودت ===== */
+  @font-face {
+    font-family: "Mikhak";
+    src: url("https://taha-daneshbayan.github.io/1/Mikhak-DS2-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Mikhak";
+    src: url("https://taha-daneshbayan.github.io/1/Mikhak-DS2-Medium.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Rooyin";
+    src: url("https://taha-daneshbayan.github.io/1/RooyinFree-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Rooyin";
+    src: url("https://taha-daneshbayan.github.io/1/RooyinFree-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Sahel";
+    src: url("https://taha-daneshbayan.github.io/1/Sahel-Black.ttf") format("truetype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Sahel";
+    src: url("https://taha-daneshbayan.github.io/1/Sahel-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --accent: #4285F4;
+    --text: #202124;
+    --app-font: "Mikhak", "Sahel", Tahoma, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%; min-height: 100vh;
+    background: #e9eaee; color: var(--text);
+    font-family: var(--app-font);
+    overflow-x: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 14px 80px;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed; top: 0; left: 0;
+    width: 62vw; height: 58vh;
+    background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(255,255,255,0));
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .main-card {
+    position: relative; z-index: 2;
+    width: 100%; max-width: 520px;
+    background: #fff; border-radius: 26px;
+    padding: 42px 42px 34px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.08), 0 2px 10px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column; align-items: center; gap: 26px;
+  }
+
+  .brand {
+    display: flex; align-items: baseline; justify-content: center;
+    direction: ltr;
+    font-family: var(--app-font);
+    font-weight: 700; font-size: 58px; line-height: 1;
+    letter-spacing: -2px; user-select: none; padding: 2px 0 4px;
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,0.04));
+  }
+  .brand span {
+    display: inline-block;
+    transform: skewX(-10deg) rotate(-1.5deg);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.08);
+  }
+  .brand .b1 { color: #4285F4; }
+  .brand .b2 { color: #EA4335; }
+  .brand .b3 { color: #FBBC05; }
+  .brand .b4 { color: #4285F4; }
+  .brand .b5 { color: #34A853; }
+  .brand .b6 { color: #EA4335; }
+
+  .brand-sub {
+    font-family: var(--app-font);
+    font-weight: 400; font-size: 12px; color: #8a8d93; text-align: center;
+    margin-top: -14px; letter-spacing: 0.3px;
+  }
+
+  .search-box {
+    width: 100%; display: flex; align-items: center; height: 52px;
+    border: 1px solid #dfe1e5; border-radius: 999px; background: #fff;
+    padding: 0 16px; gap: 10px;
+    box-shadow: 0 1px 6px rgba(32,33,36,0.12);
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .search-box:hover, .search-box:focus-within {
+    box-shadow: 0 2px 12px rgba(32,33,36,0.18);
+    border-color: rgba(223,225,229,0);
+  }
+  .search-icon { width: 20px; height: 20px; flex: 0 0 20px; color: #9aa0a6; }
+  #search-input {
+    flex: 1; min-width: 0; border: none; outline: none;
+    background: transparent;
+    font-family: var(--app-font);
+    font-size: 15px; color: #202124; text-align: right; direction: rtl; padding: 0;
+  }
+  #search-input::placeholder { color: #9aa0a6; }
+  .mic-icon { width: 20px; height: 20px; flex: 0 0 20px; color: #4285F4; cursor: pointer; opacity: 0.9; }
+
+  .font-toolbar { width: 100%; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .font-select {
+    appearance: none; -webkit-appearance: none;
+    background: #f8f9fa; border: 1px solid #dfe1e5; border-radius: 999px;
+    padding: 8px 18px; font-family: var(--app-font);
+    font-size: 13px; color: #3c4043; outline: none; cursor: pointer;
+  }
+
+  .text-area-wrap { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+  .text-label { font-size: 12px; color: #5f6368; text-align: right; font-weight: 700; }
+
+  .text-editor {
+    width: 100%; min-height: 170px; max-height: 280px; overflow-y: auto;
+    border: 1px solid #dfe1e5; border-radius: 16px; padding: 14px 16px;
+    background: #fcfcfc;
+    font-family: var(--app-font);
+    font-size: 16px; line-height: 2; color: #202124; text-align: right;
+    outline: none; white-space: pre-wrap; word-break: break-word;
+  }
+  .text-editor:focus { border-color: #4285F4; background: #fff; }
+
+  mark { background: #FBBC05; color: #202124; padding: 1px 3px; border-radius: 4px; }
+  mark.active { background: #f28b82; color: #fff; }
+
+  .find-controls {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; width: 100%; margin-top: 2px;
+  }
+  .find-count { font-size: 12px; color: #5f6368; font-family: var(--app-font); }
+  .nav-buttons { display: flex; gap: 6px; }
+  .nav-btn {
+    border: 1px solid #dfe1e5; background: #fff; color: #3c4043;
+    border-radius: 999px; padding: 6px 14px;
+    font-family: var(--app-font); font-size: 12px; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .nav-btn:hover { background: #f1f3f4; border-color: #dadce0; }
+  .nav-btn:active { transform: translateY(1px); }
+
+  .credit {
+    position: fixed; bottom: 14px; left: 0; right: 0; text-align: center;
+    font-size: 11px; color: #8a8d93;
+    font-family: var(--app-font); z-index: 3; direction: ltr;
+  }
+  .credit strong { color: #4285F4; font-weight: 700; }
+
+  @media (max-width: 560px) {
+    .main-card { padding: 30px 20px 24px; border-radius: 22px; gap: 20px; }
+    .brand { font-size: 44px; }
+    .search-box { height: 48px; padding: 0 12px; }
+    .text-editor { font-size: 15px; min-height: 150px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="main-card">
+    <div class="brand" aria-label="Danesh">
+      <span class="b1">D</span>
+      <span class="b2">a</span>
+      <span class="b3">n</span>
+      <span class="b4">e</span>
+      <span class="b5">s</span>
+      <span class="b6">h</span>
+    </div>
+    <div class="brand-sub">جستجوگر متن با فونت‌های فارسی</div>
+
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <input id="search-input" type="text" placeholder="کلمه‌ای برای پیدا کردن در متن..." autocomplete="off">
+      <svg class="mic-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+      </svg>
+    </div>
+
+    <div class="font-toolbar">
+      <select id="font-select" class="font-select" title="انتخاب فونت">
+        <option value="Mikhak">میکا (Mikhak)</option>
+        <option value="Rooyin">رویین (Rooyin)</option>
+        <option value="Sahel">ساحل (Sahel)</option>
+      </select>
+    </div>
+
+    <div class="text-area-wrap">
+      <div class="text-label">متن خود را اینجا بنویسید یا بچسبانید:</div>
+      <div id="text-editor" class="text-editor" contenteditable="true" spellcheck="false">
+شب یلدا طولانی‌ترین شب سال است. در این شب خانواده‌ها دور هم جمع می‌شوند و انار و هندوانه می‌خورند. جستجوگر دانِش می‌تواند کلمه مورد نظر شما را در همین متن پیدا کند و هایلایت نماید. کافی است کلمه را در کادر بالا بنویسید.
+      </div>
+
+      <div class="find-controls">
+        <div class="find-count" id="find-count">۰ مورد پیدا شد</div>
+        <div class="nav-buttons">
+          <button class="nav-btn" id="prev-btn">قبلی</button>
+          <button class="nav-btn" id="next-btn">بعدی</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="credit">Made by <strong>Taha Danesh Bayan</strong> — Danesh Search</div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    const input = document.getElementById('search-input');
+    const editor = document.getElementById('text-editor');
+    const fontSelect = document.getElementById('font-select');
+    const countEl = document.getElementById('find-count');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    let originalHTML = editor.innerHTML;
+    let matches = [];
+    let currentMatch = 0;
+
+    const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    const toFa = n => String(n).replace(/\d/g, d => faDigits[d]);
+
+    async function applyFont(fontName) {
+      try {
+        await document.fonts.load(`1em "${fontName}"`);
+        await document.fonts.ready;
+      } catch (e) {
+        console.warn('Font load error:', fontName, e);
+      }
+      document.documentElement.style.setProperty('--app-font', `"${fontName}", Tahoma, sans-serif`);
+      document.body.style.fontFamily = `"${fontName}", Tahoma, sans-serif`;
+      setTimeout(() => {
+        document.body.style.fontFamily = '';
+      }, 10);
+    }
+
+    fontSelect.addEventListener('change', () => {
+      applyFont(fontSelect.value);
+    });
+
+    Promise.all([
+      document.fonts.load('1em "Mikhak"'),
+      document.fonts.load('1em "Rooyin"'),
+      document.fonts.load('1em "Sahel"')
+    ]).then(() => {
+      console.log('Fonts loaded. Status:', document.fonts.status);
+      applyFont(fontSelect.value);
+    }).catch(e => console.warn('Initial fonts load warning:', e));
+
+    function resetHighlights() {
+      editor.innerHTML = originalHTML;
+      matches = [];
+      currentMatch = 0;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function runSearch() {
+      const rawQuery = input.value.trim();
+      originalHTML = originalHTML || editor.innerHTML;
+
+      if (!rawQuery) {
+        resetHighlights();
+        updateCount();
+        return;
+      }
+
+      const plainText = editor.innerText;
+      let regex;
+      try {
+        regex = new RegExp(escapeRegExp(rawQuery), 'gi');
+      } catch (e) { return; }
+
+      const parts = [];
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(plainText)) !== null) {
+        if (match.index > lastIndex) {
+          parts.push(escapeHtml(plainText.slice(lastIndex, match.index)));
+        }
+        parts.push('<mark>' + escapeHtml(match[0]) + '</mark>');
+        lastIndex = match.index + match[0].length;
+      }
+      if (lastIndex < plainText.length) {
+        parts.push(escapeHtml(plainText.slice(lastIndex)));
+      }
+
+      editor.innerHTML = parts.join('').replace(/\n/g, '<br>');
+      matches = Array.from(editor.querySelectorAll('mark'));
+      currentMatch = 0;
+      highlightCurrent();
+      updateCount();
+    }
+
+    function highlightCurrent() {
+      matches.forEach((m, i) => m.classList.toggle('active', i === currentMatch));
+      if (matches[currentMatch]) {
+        matches[currentMatch].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function updateCount() {
+      if (!matches.length) {
+        countEl.textContent = '۰ مورد پیدا شد';
+      } else {
+        countEl.textContent = toFa(currentMatch + 1) + ' از ' + toFa(matches.length) + ' مورد';
+      }
+    }
+
+    input.addEventListener('input', runSearch);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (e.shiftKey) goPrev(); else goNext();
+      }
+    });
+
+    function goNext() {
+      if (!matches.length) return;
+      currentMatch = (currentMatch + 1) % matches.length;
+      highlightCurrent();
+      updateCount();
+    }
+    function goPrev() {
+      if (!matches.length) return;
+      currentMatch = (currentMatch - 1 + matches.length) % matches.length;
+      highlightCurrent();
+      updateCount();
+    }
+
+    nextBtn.addEventListener('click', goNext);
+    prevBtn.addEventListener('click', goPrev);
+
+    editor.addEventListener('input', () => {
+      if (!matches.length) originalHTML = editor.innerHTML;
+    });
+
+    runSearch();
+  })();
+  </script>
+</body>
+</html>
